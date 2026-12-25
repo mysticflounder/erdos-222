@@ -21,7 +21,13 @@ The full proof is in [`proof.md`](proof.md). Supporting programs and certificate
 - It was then checked line by line by independent AI referee agents (same model family), whose reports are included:
 - `referee/0222-proof1.json`: verdict **confirmed**, scope `special_case_or_variant`
 - No human has refereed this proof. "PROVEN" above means that every AI referee confirmed it; it is not peer review.
-- The referees searched for earlier work (local library, arXiv, the web, the problem page where reachable); their reports name no earlier source for this result. Those searches were not exhaustive. If you know of earlier work, please open an issue.
+- Earlier and related work: see the next section, which quotes the referees and the proof. Their searches were limited (they say where), so this is not a claim of priority. If you know of earlier work, please open an issue.
+
+## Earlier and related work
+
+> Novelty. I searched the local library first: none of the cited papers are in it. I then searched the web (arXiv, IMRN, ORA) and found no improvement of 390/449. DEKKM Remark 2 says that refining large-prime sieving looks hopeless. The present argument works differently: it reassigns primes that DE's construction discards (q ∈ RQ in (4k/9, 4k/5]) to cover pairs {r, r+q} of singly-covered j, and so saves two large primes per q. DEKKM Remark 5 (C ∩ 13C = ∅ ‘does not exclude other refinements’) leaves room for this. Audit label for Theorem 1 (c ≥ 0.88252 at ℓ = 12): PROVEN (this referee's audit; no gap found).
+>
+> (`referee/0222-proof1.json`)
 
 ## Licence
 

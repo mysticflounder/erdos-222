@@ -1,4 +1,6 @@
-# Erdős Problem #222: a result from the December 2026 sweep
+# Erdős Problem #222: gaps between sums of two squares: limsup (n_{k+1} − n_k)/log n_k ≥ 0.882
+
+A result from the December 2026 sweep of the Erdős problems.
 
 Problem page: https://www.erdosproblems.com/222
 

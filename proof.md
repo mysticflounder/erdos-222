@@ -6,7 +6,8 @@ hexagonmath.org); the Lean repository
 github.com/mengxing2514/exact-gaps-lean at commit `29110cb` (14 Dec 2026), its
 README, `Erdos222.lean`, `Erdos222/Foundation.lean`, `Erdos222/Supply.lean`,
 `Erdos222/Windows.lean`, `ThinCover.lean`, `SmallFactors.lean` (definitions only).
-The Lean project was **not rebuilt here**; statements about it are read from source.
+This write-up reads statements of the Lean project from source; the Lean formalization in this
+repository (`Erdos222Sharp/`) rebuilds it as a dependency.
 
 Audit: one adversarial referee (`referee/0222-improve-referee1.json`, 2026-12-26) confirmed
 Theorems A, B and C, each under its stated condition, and found only the side-remark errors
@@ -26,7 +27,7 @@ elements of B in (X/2, X).
 | # | Statement | Label |
 |---|-----------|-------|
 | A | Reduction: a covering theorem of Chen's shape with capacity t(X) = L^{1+o(1)} gives G(X) ≥ (1−o(1))·t(X)·log₂X/(2K√(log(d/L))) (§A.4). The survivor count it uses is asymptotically exact (A.2, A.3). | PROVEN (given the covering hypothesis) |
-| B | G(X) > F(X)/25427 for all large X; at least X^{1−ε} consecutive pairs in (X/2,X) with difference > ε·F(X)/25427. Improves Chen's 1/300000 by a factor 11.8. | PROVEN, conditional on Chen's Lean theorems `Fast.sharp_linear`/`Fast.distribution` and `count_from_windows` (machine-checked by the author's CI; not rebuilt here) |
+| B | G(X) > F(X)/25427 for all large X; at least X^{1−ε} consecutive pairs in (X/2,X) with difference > ε·F(X)/25427. Improves Chen's 1/300000 by a factor 11.8. | PROVEN, conditional on Chen's Lean theorems `Fast.sharp_linear`/`Fast.distribution` and `count_from_windows` (machine-checked by the author's CI, and rebuilt as a dependency of the Lean formalization of Theorem B, which is conditional only on Landau's theorem) |
 | C | If H(θ) holds for some 1/2 ≤ θ < 3/4 (a square-root-type bound for Σ r₂(m) e(√(mx)), stated in §C), then n_{k+1} − n_k ≪_ε n_k^{(2θ−1)/(4θ−1)+ε}, an exponent below 1/4. Under H(1/2+ε): gaps ≪ n^ε. | PROVEN, conditional on H(θ) |
 | D | Where Chen's log₃X and √(log₄X) come from; why the order cannot be raised inside Chen's machinery without replacing the differencing step. | HEURISTIC (an analysis of the constraints of one proof, not an impossibility theorem) |
 | E | H(θ) at θ = 1/2 (up to a slowly growing factor) for 400 sampled x per dyadic Y ≤ 2¹⁵, x ∈ [Y², Y³], so only Y ∈ [x^{1/3}, x^{1/2}]; the proof also needs Y ∈ (x^{1/2}, x^{1−2α'}], which is not sampled. | EMPIRICALLY VERIFIED (sampled x only) |
@@ -260,8 +261,8 @@ at least X^{1−ε} distinct consecutive pairs of B in (X/2, X) have difference
 
 Label: PROVEN, conditional on the Lean theorems `ExactGaps.Fast.sharp_linear`,
 `ExactGaps.Fast.distribution` and `ExactGaps.Fast.count_from_windows` at commit
-29110cb (machine-checked per the repository's CI and audit files; not rebuilt
-here). With only the stated `linear_cover_numeric` (c = 1/17000) the same proof gives
+29110cb (machine-checked per the repository's CI and audit files, and rebuilt as a
+dependency of the Lean formalization in `Erdos222Sharp/`). With only the stated `linear_cover_numeric` (c = 1/17000) the same proof gives
 F(X)/25984.
 
 *Proof.* `sharp_linear distribution` gives Cover(c) for every c < 1/(24000 log 2).

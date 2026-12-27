@@ -13,7 +13,8 @@ Theorems A, B and C, each under its stated condition, and found only the side-re
 now corrected below. Prior work for Theorem C (a separate search, 2026-12-26):
 none found stating it or any gap exponent below 1/4; the closest text is Kalmynin
 (arXiv:1706.07380, §3), which names the same Bessel-sum route qualitatively. Hooley IV
-(Crelle 452, 1994) could not be read.
+(Crelle 452, 1994; doi:10.1515/crll.1994.452.79), an almost-all result by sieve methods,
+does not contain it.
 
 Notation. L = log X, J = log L = log₂X, log_j = j-fold log, T = L/J,
 F(X) = log X · log₃X / √(log₄X), B = sums of two squares, "inert" = prime ≡ 3 mod 4,

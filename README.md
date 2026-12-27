@@ -31,7 +31,7 @@ The full proof is in [`proof.md`](proof.md). `survivors.py` reproduces the survi
 - W. Chen, "Prescribing gaps between sums of two squares", hexagon:2612.01536v1: the lower bound F(X)/300000 that Theorem B improves.
 - Bambah and Chowla (1947): n_{k+1} − n_k ≪ n_k^{1/4}, still the best unconditional upper bound.
 - A. Kalmynin, arXiv:1706.07380, §3, says that nontrivial estimates for a Bessel-type sum of r₂ would improve the exponent 1/4. This is the route of Theorem C in qualitative form; it states no hypothesis like H(θ) and no exponent.
-- A search for prior statements of Theorem C (library, arXiv and web, 2026-12-26) found none. It could not read C. Hooley, "On the intervals between numbers that are sums of two squares IV", J. reine angew. Math. 452 (1994). If you know of earlier work, please open an issue.
+- A search for prior statements of Theorem C (library, arXiv and web, 2026-12-26) found none. This includes C. Hooley, "On the intervals between numbers that are sums of two squares: IV", J. reine angew. Math. 452 (1994), doi:10.1515/crll.1994.452.79, an almost-all result proved by sieve methods. If you know of earlier work, please open an issue.
 
 ## Licence
 

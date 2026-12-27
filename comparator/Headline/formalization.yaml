@@ -1,0 +1,156 @@
+# formalization.yaml (v0.3): metadata for the Lean formalization in this repository.
+# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill in.
+
+version: "v0.3"
+
+project:
+  name: "erdos-222"
+  authors: ["mysticflounder"]
+  license: "MIT"
+
+arxiv_categories: ["math.NT"]
+msc2020: ["11N36", "11E25", "11N05"]
+
+sources:
+  - title: "Erdős Problem #222"
+    authors: ["T. F. Bloom (site editor)"]
+    id: "https://www.erdosproblems.com/222"
+    type: "web page"
+    note: "The problem. This formalization improves the constant in a lower bound for the largest gap; the order of magnitude of the largest gap remains open."
+  - title: "Prescribing gaps between sums of two squares"
+    authors: ["W. Chen"]
+    id: "hexagon:2612.01536v1"
+    type: "preprint"
+    note: "Source of the bound G(X) > F(X)/300000 that Theorem B improves, and of the covering theorem LinearCover used by Theorem A."
+  - title: "exact-gaps-lean (Lean proof of Chen's bound)"
+    authors: ["W. Chen"]
+    id: "https://github.com/mengxing2514/exact-gaps-lean, commit 29110cb4838488837d1bdaa09e5d530bfe597ab5"
+    type: "software"
+    note: "A Lake dependency of this project. Its theorems ExactGaps.Fast.sharp_linear, ExactGaps.Fast.distribution and ExactGaps.Fast.count_from_windows are used as proved theorems; its definitions TwoSquares, Inert, Gap, EmptyInterior, realPairs, maxGapReal, longPairs, logThree, fullScale, LinearCover and oddNorms are restated in Challenge.lean."
+  - title: "Erdős #222: attempts to go beyond Chen (proof.md)"
+    authors: ["mysticflounder"]
+    id: "proof.md in this repository"
+    type: "unrefereed manuscript, written by an AI agent"
+    note: "The informal proof that was formalized (Lemmas A.1, A.2, Theorem A = §A.4, Theorem B)."
+  - title: "Über die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate"
+    authors: ["E. Landau"]
+    id: "Arch. Math. Phys. (3) 13 (1908), 305-312"
+    type: "article"
+    note: "Landau's theorem B(x) ~ K x / sqrt(log x); it enters as the hypothesis LandauRamanujan."
+
+status:
+  scope: >
+    Conditional on Landau's theorem (hypothesis LandauRamanujan): Theorem B of proof.md
+    (G(X) > F(X)/25427 for all large X, and at least X^(1-eps) consecutive pairs in (X/2, X)
+    with difference > eps F(X)/25427), Theorem A (the reduction of proof.md §A.4), Lemma A.2
+    (the survivor upper bound) and the upper half of Lemma A.1. Unconditional: the
+    Landau-Ramanujan constant satisfies K < 0.76423. Not formalized: Theorem C (conditional
+    exponent below 1/4), Lemma A.3 (matching lower bound), the "General form" remark after
+    §A.4, and §D. See ISSUES.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  sorry_note: "Challenge.lean contains seven sorry stubs by design; the project and Solution.lean contain none."
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  external_hypotheses:
+    - name: "Headline.LandauRamanujan (= Erdos222Sharp.LandauRamanujan)"
+      statement: "B(x) * sqrt(log x) / x -> K as x -> infinity, where B(x) counts the integers 1 <= n <= x that are sums of two squares and K = 2^(-1/2) prod_{p = 3 mod 4} (1 - p^(-2))^(-1/2)."
+      citation: "E. Landau, Arch. Math. Phys. (3) 13 (1908), 305-312; G. H. Hardy, Ramanujan, Cambridge 1940, Lecture IV."
+      used_by: ["Headline.harmonic_le", "Headline.survivor_upper", "Headline.reduction", "Headline.windows_sharp", "Headline.many_pairs", "Headline.max_gap"]
+  theorems:
+    - "Headline.landauK_lt"
+    - "Headline.harmonic_le"
+    - "Headline.survivor_upper"
+    - "Headline.reduction"
+    - "Headline.windows_sharp"
+    - "Headline.many_pairs"
+    - "Headline.max_gap"
+  main_results:
+    - declaration: "Erdos222Sharp.max_gap"
+      file: "Erdos222Sharp/TheoremB.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: ["Landau 1908 (hypothesis LandauRamanujan)", "W. Chen, exact-gaps-lean @ 29110cb (proved dependency)"]
+    - declaration: "Erdos222Sharp.many_pairs"
+      file: "Erdos222Sharp/TheoremB.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: ["Landau 1908 (hypothesis LandauRamanujan)", "W. Chen, exact-gaps-lean @ 29110cb (proved dependency)"]
+    - declaration: "Erdos222Sharp.reduction"
+      file: "Erdos222Sharp/Reduction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: ["Landau 1908 (hypothesis LandauRamanujan)"]
+    - declaration: "Erdos222Sharp.landauK_lt"
+      file: "Erdos222Sharp/LandauConstant.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude"]
+      framework: "Claude Code"
+      tool_setup: >
+        Claude agents wrote the informal proof and its referee report (2026-12-26), and wrote the
+        Lean formalization and this packaging (2026-12-26).
+      cost:
+        wall_time: "{{NEEDS_ADAM_INPUT}}"
+        spend_usd: "{{NEEDS_ADAM_INPUT}}"
+        hardware: "{{NEEDS_ADAM_INPUT}}"
+        tokens: "{{NEEDS_ADAM_INPUT}}"
+
+fidelity:
+  divergences: >
+    Lemma A.2 is stated without the hypothesis log k = o(log z), which its upper bound does not
+    use; the Lean statement is therefore stronger than the informal one. Lemma A.1 is formalized
+    in its upper half only (the half that Theorem B uses). The reduction uses Chen's Richards
+    modulus (p^(2(floor(log_p z)+1)) for inert p <= z) with z = floor(log X / 512) in place of
+    the least p^(e_p) > 4d with z = floor(L/(8(1+eta1)^2)); proof.md notes that z does not enter
+    the leading constant. Intervals [y, y + X) have natural-number y and X, as in Chen's
+    formalization. G(X) is Chen's maxGapReal X, which is 0 if (X/2, X) contains no consecutive
+    pair. The Landau-Ramanujan constant is written with the logarithm of its Euler product.
+    The intermediate constant 1/25426.9 of proof.md appears as 1/254269 * 10.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >
+    One AI referee report on proof.md (referee/0222-improve-referee1.json, verdict: confirmed).
+    No human peer review of the proof or of the formalization.
+
+alignment:
+  namespace: "Erdos222Sharp (restated under Headline for the comparator)"
+  statements:
+    - source: "proof.md, Lemma A.1 (upper half)"
+      lean: "Erdos222Sharp.harmonic_le"
+      module: "Erdos222Sharp.Harmonic"
+      status: "proved, conditional on LandauRamanujan"
+    - source: "proof.md, Lemma A.2"
+      lean: "Erdos222Sharp.survivor_upper"
+      module: "Erdos222Sharp.Survivors"
+      status: "proved, conditional on LandauRamanujan"
+    - source: "proof.md, §A.4 (Theorem A)"
+      lean: "Erdos222Sharp.reduction"
+      module: "Erdos222Sharp.Reduction"
+      status: "proved, conditional on LandauRamanujan"
+    - source: "proof.md, Theorem B, second sentence"
+      lean: "Erdos222Sharp.many_pairs"
+      module: "Erdos222Sharp.TheoremB"
+      status: "proved, conditional on LandauRamanujan"
+    - source: "proof.md, Theorem B, first sentence"
+      lean: "Erdos222Sharp.max_gap"
+      module: "Erdos222Sharp.TheoremB"
+      status: "proved, conditional on LandauRamanujan"
+    - source: "proof.md, Theorem C"
+      lean: null
+      module: null
+      status: "not formalized (ISSUES.md)"
+
+acknowledgements: >
+  Built on Lean 4, mathlib and W. Chen's exact-gaps-lean. The packaging follows
+  leanprover/comparator and the mathlib-initiative formalization.yaml format.

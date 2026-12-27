@@ -1,0 +1,32 @@
+name = "Erdos222Sharp"
+version = "0.1.0"
+keywords = ["math", "number-theory", "sums-of-two-squares", "lean4", "mathlib"]
+defaultTargets = ["Erdos222Sharp"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+autoImplicit = false
+
+# W. Chen's formal proof of G(X) > F(X)/300000 (hexagon:2612.01536v1). Its theorems
+# ExactGaps.Fast.sharp_linear, ExactGaps.Fast.distribution and
+# ExactGaps.Fast.count_from_windows are used as proved theorems.
+[[require]]
+name = "ExactGaps"
+git = "https://github.com/mengxing2514/exact-gaps-lean.git"
+rev = "29110cb4838488837d1bdaa09e5d530bfe597ab5"
+
+# The mathlib commit that ExactGaps pins (Mathlib v4.36.0).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Erdos222Sharp"
+
+# Comparator gate: comparator/Headline/. Not a default target; build it with
+#   lake build Headline
+[[lean_lib]]
+name = "Headline"
+srcDir = "comparator"
+roots = ["Headline.Challenge", "Headline.Solution"]

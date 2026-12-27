@@ -33,6 +33,67 @@ The full proof is in [`proof.md`](proof.md). `survivors.py` reproduces the survi
 - A. Kalmynin, arXiv:1706.07380, §3, says that nontrivial estimates for a Bessel-type sum of r₂ would improve the exponent 1/4. This is the route of Theorem C in qualitative form; it states no hypothesis like H(θ) and no exponent.
 - A search for prior statements of Theorem C (library, arXiv and web, 2026-12-26) found none. This includes C. Hooley, "On the intervals between numbers that are sums of two squares: IV", J. reine angew. Math. 452 (1994), doi:10.1515/crll.1994.452.79, an almost-all result proved by sieve methods. If you know of earlier work, please open an issue.
 
+## Lean formalization
+
+Theorem B, Theorem A (§A.4), Lemma A.2 and the upper half of Lemma A.1 are formalized in Lean 4
+(library `Erdos222Sharp/`, Lean v4.36.0, Mathlib v4.36.0 at commit `fc4f59e`). W. Chen's Lean
+project [exact-gaps-lean](https://github.com/mengxing2514/exact-gaps-lean) (commit
+`29110cb4838488837d1bdaa09e5d530bfe597ab5`) is a Lake dependency: its theorems
+`ExactGaps.Fast.sharp_linear`, `ExactGaps.Fast.distribution` and
+`ExactGaps.Fast.count_from_windows` are used as proved theorems, not as hypotheses, and are
+rebuilt with this project. The library is called `Erdos222Sharp` because Chen's package already
+uses the module names `Erdos222` and `Erdos222.*`.
+
+Headline theorems (statements in [`comparator/Headline/Challenge.lean`](comparator/Headline/Challenge.lean)):
+
+| Name | Content | Status |
+|---|---|---|
+| `Headline.max_gap` | Theorem B: `G(X) > F(X)/25427` for all large `X` | proved, conditional on `LandauRamanujan` |
+| `Headline.many_pairs` | Theorem B: for `0 < ε ≤ 1` and large `X`, at least `X^{1-ε}` consecutive pairs in `(X/2, X)` with difference `> ε F(X)/25427` | proved, conditional on `LandauRamanujan` |
+| `Headline.windows_sharp` | every window `[y, y + Y)`, `Y` large, contains an empty interval `(n - d, n)` with `d > F(Y)/25426.9` | proved, conditional on `LandauRamanujan` |
+| `Headline.reduction` | Theorem A: Chen's `LinearCover c` gives, for every `η > 0`, empty intervals of length `≥ (1 - η)(c/2K) F(X)` in every window `[y, y + X)` | proved, conditional on `LandauRamanujan` |
+| `Headline.survivor_upper` | Lemma A.2: `|S| ≤ (1 + η) · 2K · d · √(log 4k) / log z` | proved, conditional on `LandauRamanujan` |
+| `Headline.harmonic_le` | Lemma A.1, upper half: `∑_{v ≤ V odd, v ∈ B} 1/v ≤ (1 + η) K √(log V)` | proved, conditional on `LandauRamanujan` |
+| `Headline.landauK_lt` | the Landau–Ramanujan constant satisfies `K < 0.76423` | proved, unconditional |
+
+The one hypothesis is `LandauRamanujan`, Landau's theorem: `B(x) · √(log x) / x → K`, where
+`B(x)` counts the integers `1 ≤ n ≤ x` that are sums of two squares and
+`K = 2^{-1/2} ∏_{p ≡ 3 (mod 4)} (1 - p^{-2})^{-1/2}` (E. Landau, Arch. Math. Phys. (3) 13 (1908),
+305–312; G. H. Hardy, *Ramanujan*, Cambridge 1940, Lecture IV). It is not in mathlib and enters as
+a named `Prop`, never as an axiom. The prime number theorem for primes `≡ 3 (mod 4)` is mathlib's
+`Nat.tendsto_card_prime_modEq_mul_log_div_atTop`. The bound `K < 0.76423` is proved: the Euler
+product over the primes `p ≡ 3 (mod 4)` below 80000 is bounded by a fixed-point computation checked
+by the Lean kernel (`decide +kernel`), and the tail is bounded by `1/79999`.
+
+So Theorem B is proved conditional on Landau's theorem alone. In the informal proof the same
+input enters at Lemma A.1, through the Selberg–Delange method "as in Landau's theorem".
+Theorem C, Lemma A.3, the lower half of Lemma A.1 and the
+"General form" remark are not formalized; see [`ISSUES.md`](ISSUES.md), which also lists where the
+Lean statements differ in form from `proof.md`.
+
+Axioms: every headline theorem depends only on `propext`, `Classical.choice` and `Quot.sound`
+(`comparator/Headline/axiom-audit.lean`). There is no `sorry` outside the challenge stubs and no
+`native_decide`.
+
+Build and check (needs `lake` and `jq`; see [`comparator/README.md`](comparator/README.md) for the
+full comparator run with nanoda):
+
+```bash
+lake exe cache get
+lake build Erdos222Sharp Headline
+comparator/check-conformance.sh
+```
+
+A local run of leanprover/comparator (commit `865edc1`, built with Lean v4.36.0; nanoda commit
+`7aa17cf`) on 2026-12-26 ended with:
+
+```text
+nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+```
+
 ## Licence
 
 See [`LICENSE`](LICENSE): CC BY 4.0 for text and data, MIT for code.

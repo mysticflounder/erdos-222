@@ -15,11 +15,20 @@ repository (`Erdos222Sharp/`) rebuilds it as a dependency.
 
 Review: one adversarial AI referee (Claude Opus 5.5; `referee/0222-improve-referee1.json`, 2026-12-26) confirmed
 Theorems A, B and C, each under its stated condition, and found only the side-remark errors
-now corrected below. Prior work for Theorem C (a separate search, 2026-12-26):
-none found stating it or any gap exponent below 1/4; the closest text is Kalmynin
-(arXiv:1706.07380, §3), which names the same Bessel-sum route qualitatively. Hooley IV
-(Crelle 452, 1994; doi:10.1515/crll.1994.452.79), an almost-all result by sieve methods,
-does not contain it.
+now corrected below.
+
+Prior work (searches on 26 and 30 December 2026; the README lists the sources). No source
+found states Theorem A with an explicit constant, Theorem B or a better constant, the sharp
+forms of Lemmas A.2 and A.3, or Theorem C. Chen's §2 and the Remark after his (21) carry out
+the reduction of §A.4 with an implicit constant, and his (21) is a ≪ form of the upper bound
+of A.2. Conditional gap exponents below 1/4 were known before, under other hypotheses:
+T. H. Chan (Acta Arith. 121 (2006), Theorem 1.5) obtains x^{1/5+ε} from a conjectured bound
+for twisted Salié sums, and Bourgain, Rudnick and Sarnak (Bull. Iranian Math. Soc. 43 (2017),
+§6) obtain n^ε from a covering-radius conjecture for lattice points on spheres. The exponent
+of Theorem C is below 1/5 exactly when θ < 2/3. Kalmynin (arXiv:1706.07380, §3) names the
+Bessel-sum route of Theorem C qualitatively. Hooley IV (Crelle 452, 1994;
+doi:10.1515/crll.1994.452.79), an almost-all result by sieve methods, does not contain
+Theorem C.
 
 Notation. L = log X, J = log L = log₂X, log_j = j-fold log, T = L/J,
 F(X) = log X · log₃X / √(log₄X), B = sums of two squares, "inert" = prime ≡ 3 mod 4,

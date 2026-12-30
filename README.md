@@ -33,10 +33,18 @@ The full proof is in [`proof.md`](proof.md), and the [PDF](paper/erdos-222.pdf) 
 
 ## Earlier and related work
 
-- W. Chen, "Prescribing gaps between sums of two squares", hexagon:2612.01536v1: the lower bound F(X)/300000 that Theorem B improves.
-- Bambah and Chowla (1947): n_{k+1} − n_k ≪ n_k^{1/4}, still the best unconditional upper bound.
+Searches on 26 and 30 December 2026 found no earlier statement of Theorem A with an explicit constant, of Theorem B or a better constant, of the sharp forms of Lemmas A.2 and A.3, or of Theorem C. The searches covered the local library, arXiv, Hexagon, Project Diderot, Zenodo, aiXiv, zbMATH Open and other bibliographic databases, GitHub, erdosproblems.com, the Plasma Erdős wiki, OEIS, theorem-statement search engines, open-problem catalogs and the open web. Each comparison below was made by one AI agent and is not audited.
+
+- W. Chen, "Prescribing gaps between sums of two squares", hexagon:2612.01536v1 (13 Dec 2026), and the Lean project [exact-gaps-lean](https://github.com/mengxing2514/exact-gaps-lean): the lower bound F(X)/300000 that Theorem B improves. Chen's §2 and the Remark after his (21) carry out the reduction of Theorem A with an implicit constant, and his (21) is a ≪ form of the upper bound of Lemma A.2, by the same factorization 4s − 1 = qv. His Lean theorem `explicit_everywhere` gives windows of length F(Y)/299600.
+- A. Kvalheim (hexagon:2612.11042v1, 29 Dec 2026) and Y. Ding, H. Li and Z. Zhang (arXiv:2612.11137v2) cite Chen and do not improve his bound.
+- R. P. Bambah and S. Chowla, Proc. Nat. Inst. Sci. India 13 (1947) 101–103: n_{k+1} − n_k ≪ n_k^{1/4}, still the best unconditional upper bound. According to a secondary summary (we have not read the original), they also remark that a conjecture on primes in short intervals would give gaps ≪ n^ε.
+- T. H. Chan, "Finding almost squares", Acta Arith. 121 (2006) 221–232, doi:10.4064/aa121-3-2 (arXiv:math/0502199). Theorem 1.5 gives gaps ≪ x^{1/5+ε}, conditional on a bound for twisted Salié sums (his Conjecture 4.2). This is an earlier conditional exponent below 1/4, under a different hypothesis. The exponent of Theorem C is below 1/5 exactly when θ < 2/3.
+- J. Bourgain, Z. Rudnick and P. Sarnak, "Spatial statistics for lattice points on the sphere I: Individual results", Bull. Iranian Math. Soc. 43 (2017) 361–386 (arXiv:1606.05880), §6: gaps ≪ n^ε, conditional on their covering-radius Conjecture 1.8 for lattice points on spheres.
+- D. A. Popov, "Voronoi's formulae and the Gauss problem", Russian Math. Surveys 79:1 (2024) 53–126, §14, states short-interval hypotheses |P(T) − P(x)| ≪ T^α U^β for the circle problem, among them Jutila's conjecture. By the truncated Voronoi formula, H(θ) appears to correspond to such a hypothesis, with H(1/2) corresponding to Jutila's conjecture (HEURISTIC; not checked in detail). Popov draws no conclusion about gaps.
 - A. Kalmynin, arXiv:1706.07380, §3, says that nontrivial estimates for a Bessel-type sum of r₂ would improve the exponent 1/4. This is the route of Theorem C in qualitative form; it states no hypothesis like H(θ) and no exponent.
-- A search for prior statements of Theorem C (library, arXiv and web, 2026-12-26) found none. This includes C. Hooley, "On the intervals between numbers that are sums of two squares: IV", J. reine angew. Math. 452 (1994), doi:10.1515/crll.1994.452.79, an almost-all result proved by sieve methods. If you know of earlier work, please open an issue.
+- C. Hooley, "On the intervals between numbers that are sums of two squares: IV", J. reine angew. Math. 452 (1994), doi:10.1515/crll.1994.452.79, an almost-all result proved by sieve methods, does not contain Theorem C.
+
+If you know of earlier work, please open an issue.
 
 ## Lean formalization
 

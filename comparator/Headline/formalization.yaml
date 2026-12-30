@@ -5,7 +5,7 @@ version: "v0.3"
 
 project:
   name: "erdos-222"
-  authors: ["mysticflounder"]
+  authors: ["Adam McKenna"]
   license: "MIT"
 
 arxiv_categories: ["math.NT"]
@@ -27,8 +27,8 @@ sources:
     id: "https://github.com/mengxing2514/exact-gaps-lean, commit 29110cb4838488837d1bdaa09e5d530bfe597ab5"
     type: "software"
     note: "A Lake dependency of this project. Its theorems ExactGaps.Fast.sharp_linear, ExactGaps.Fast.distribution and ExactGaps.Fast.count_from_windows are used as proved theorems; its definitions TwoSquares, Inert, Gap, EmptyInterior, realPairs, maxGapReal, longPairs, logThree, fullScale, LinearCover and oddNorms are restated in Challenge.lean."
-  - title: "Erdős #222: attempts to go beyond Chen (proof.md)"
-    authors: ["mysticflounder"]
+  - title: "Erdős problem 222: gaps between sums of two squares (proof.md)"
+    authors: ["Adam McKenna"]
     id: "proof.md in this repository"
     type: "unrefereed manuscript, written by an AI agent"
     note: "The informal proof that was formalized (Lemmas A.1, A.2, Theorem A = §A.4, Theorem B)."
@@ -93,11 +93,11 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Anthropic Claude"]
+      models: ["Claude Opus 5.5 (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >
-        Claude agents wrote the informal proof and its referee report (2026-12-26), and wrote the
-        Lean formalization and this packaging (2026-12-26).
+        Claude Opus 5.5 agents wrote the informal proof and its referee report (2026-12-26), and
+        wrote the Lean formalization and this packaging (2026-12-26).
       cost:
         wall_time: "{{NEEDS_ADAM_INPUT}}"
         spend_usd: "{{NEEDS_ADAM_INPUT}}"

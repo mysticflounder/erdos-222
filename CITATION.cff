@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Erdős problem 222: gaps between sums of two squares"
+abstract: >-
+  Erdős problem 222 asks for good upper and lower bounds for the differences between
+  consecutive sums of two squares. Write F(X) = log X · log₃X / √(log₄X) and G(X) for the
+  largest such gap in (X/2, X). Improving W. Chen's constant 1/300000, we prove
+  G(X) > F(X)/25427 for all large X, and that for each ε in (0, 1] at least X^(1−ε)
+  consecutive pairs in (X/2, X) differ by more than ε·F(X)/25427. This is proved in Lean 4
+  with Mathlib, conditional only on Landau's theorem for sums of two squares. Under a
+  hypothesis H(θ) on a dual exponential sum with 1/2 ≤ θ < 3/4, the gaps are
+  ≪ n^((2θ−1)/(4θ−1)+ε), an exponent below 1/4; that result is not formalized. The order
+  of magnitude of the largest gap remains open.
+authors:
+  - family-names: McKenna
+    given-names: Adam
+repository-code: "https://github.com/mysticflounder/erdos-222"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - "Erdős problems"
+  - "sums of two squares"
+  - "gaps"
+  - "Landau–Ramanujan constant"
+  - "Lean 4"
+  - "mathlib"
+  - "formal verification"
+version: "1.0.0"
+date-released: "2026-12-30"

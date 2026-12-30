@@ -1,6 +1,10 @@
-# Erdős #222: attempts to go beyond Chen (hexagon:2612.01536v1)
+# Erdős problem 222: gaps between sums of two squares
 
-Date: 2026-12-26. Sources read in full: W. Chen, "Prescribing gaps between sums of
+Version 1.0.0, 30 December 2026.
+
+The argument below was written by an AI agent (Claude Opus 5.5, Anthropic) on 26 December 2026. It builds on W. Chen, "Prescribing gaps between sums of two squares", hexagon:2612.01536v1, and Chen's Lean project. No human peer review is claimed.
+
+Sources read in full: W. Chen, "Prescribing gaps between sums of
 two squares", hexagon:2612.01536v1 (13 pp., dated 13 Dec 2026; fetched from
 hexagonmath.org); the Lean repository
 github.com/mengxing2514/exact-gaps-lean at commit `29110cb` (14 Dec 2026), its
@@ -9,7 +13,7 @@ README, `Erdos222.lean`, `Erdos222/Foundation.lean`, `Erdos222/Supply.lean`,
 This write-up reads statements of the Lean project from source; the Lean formalization in this
 repository (`Erdos222Sharp/`) rebuilds it as a dependency.
 
-Audit: one adversarial referee (`referee/0222-improve-referee1.json`, 2026-12-26) confirmed
+Review: one adversarial AI referee (Claude Opus 5.5; `referee/0222-improve-referee1.json`, 2026-12-26) confirmed
 Theorems A, B and C, each under its stated condition, and found only the side-remark errors
 now corrected below. Prior work for Theorem C (a separate search, 2026-12-26):
 none found stating it or any gap exponent below 1/4; the closest text is Kalmynin
@@ -32,12 +36,12 @@ elements of B in (X/2, X).
 | D | Where Chen's log₃X and √(log₄X) come from; why the order cannot be raised inside Chen's machinery without replacing the differencing step. | HEURISTIC (an analysis of the constraints of one proof, not an impossibility theorem) |
 | E | H(θ) at θ = 1/2 (up to a slowly growing factor) for 400 sampled x per dyadic Y ≤ 2¹⁵, x ∈ [Y², Y³], so only Y ∈ [x^{1/3}, x^{1/2}]; the proof also needs Y ∈ (x^{1/2}, x^{1−2α'}], which is not sampled. | EMPIRICALLY VERIFIED (sampled x only) |
 
-No larger order than F(X) was reached (target 1). Target 2 is met by B (constant).
-Target 3 is met conditionally by C.
+No larger order than F(X) is obtained; Section D describes where Chen's method stops.
+Theorem B improves the constant, and Theorem C gives a conditional exponent below 1/4.
 
 ---
 
-## D. Anatomy of Chen's bound (target 1 diagnosis)
+## D. Anatomy of Chen's bound
 
 ### D.1 The two stages
 
@@ -136,7 +140,7 @@ primes in [LUᵢ, 2LUᵢ], Uᵢ = L^{ρᵢ}.
    √(log k) ≍ √J there). The order F(X) is therefore an analytic limit (item 1),
    not a combinatorial one.
 
-Conclusion for target 1: within Chen's method the order is
+Conclusion: within Chen's method the order is
 capacity × J / √(log₄X), and the capacity T·log₃X is fixed by the inequality in
 item 1. A larger order needs a new distribution theorem for the weight (17)
 with ≫ log₃X blocks, or a covering stage in which one prime serves many
@@ -161,16 +165,16 @@ records c = 1/17000.
 
 Σ_{v ≤ V, v odd, v ∈ B} 1/v = (1+o(1))·K·√(log V) as V → ∞.
 
-*Proof.* Let B_odd(x) = #{v ≤ x : v odd, v ∈ B}. The Dirichlet series
-Σ_{v odd ∈ B} v^{−s} = ∏_{p≡1(4)}(1−p^{−s})^{−1}∏_{p≡3(4)}(1−p^{−2s})^{−1}
-= [ζ(s)(1−2^{−s})L(s,χ₄)]^{1/2}·∏_{p≡3(4)}(1−p^{−2s})^{−1/2}.
+*Proof.* Let B\_odd(x) = #{v ≤ x : v odd, v ∈ B}. The Dirichlet series
+Σ\_{v odd ∈ B} v^{−s} = ∏\_{p≡1(4)} (1−p^{−s})^{−1} · ∏\_{p≡3(4)} (1−p^{−2s})^{−1}
+= [ζ(s)(1−2^{−s})L(s,χ₄)]^{1/2}·∏\_{p≡3(4)}(1−p^{−2s})^{−1/2}.
 The Selberg–Delange method (as in Landau's theorem) gives
-B_odd(x) ~ C x/√(log x) with C = G/Γ(1/2), where
-G = lim_{s→1}(s−1)^{1/2}·(series) = (½·π/4)^{1/2}·∏_{p≡3}(1−p^{−2})^{−1/2}.
-Landau's constant is K = 2^{−1/2}∏_{p≡3}(1−p^{−2})^{−1/2}, so G = (√π/2)·K and
-C = K/2. Consistency check: B = ⋃_a 2^a·B_odd gives B(x) ~ Σ_a C·x/(2^a√log x)
+B\_odd(x) ~ C x/√(log x) with C = G/Γ(1/2), where
+G = lim\_{s→1}(s−1)^{1/2}·(series) = (½·π/4)^{1/2}·∏\_{p≡3}(1−p^{−2})^{−1/2}.
+Landau's constant is K = 2^{−1/2}∏\_{p≡3}(1−p^{−2})^{−1/2}, so G = (√π/2)·K and
+C = K/2. Consistency check: B = ⋃\_a 2^a·B\_odd gives B(x) ~ Σ\_a C·x/(2^a√log x)
 = 2C·x/√(log x) = K x/√(log x), which is Landau's theorem. Partial summation then gives
-Σ_{v≤V} 1/v = B_odd(V)/V + ∫₁^V B_odd(t)t^{−2}dt
+Σ\_{v≤V} 1/v = B\_odd(V)/V + ∫₁^V B\_odd(t)t^{−2}dt
 = (1+o(1))·(K/2)·∫^V dt/(t√(log t)) = (1+o(1))·K√(log V). ∎
 
 Numerics (survivors.py): ratio of the sum to K√(log V) is 1.131, 1.052, 1.037,
@@ -252,12 +256,11 @@ A.4 verbatim.)
 
 ---
 
-## B. Improved explicit constant (target 2)
+## B. Improved explicit constant
 
 **Theorem B.** For all sufficiently large X,
 G(X) > F(X)/25427. For each fixed 0 < ε ≤ 1 and all X large in terms of ε,
-at least X^{1−ε} distinct consecutive pairs of B in (X/2, X) have difference
-> ε·F(X)/25427.
+at least X^{1−ε} distinct consecutive pairs of B in (X/2, X) have difference > ε·F(X)/25427.
 
 Label: PROVEN, conditional on the Lean theorems `ExactGaps.Fast.sharp_linear`,
 `ExactGaps.Fast.distribution` and `ExactGaps.Fast.count_from_windows` at commit
@@ -293,12 +296,12 @@ rational 1/4. Further gains need either a larger c, which means reworking Chen's
 attempted), or a 2-adic condition on n (factor about 2 in d, D.4 item 5b), which
 `LinearCover` as stated does not provide.
 
-Target 2b (a wider range of d in Chen's Theorem 1) was not attempted. Lemma A.2 improves
+A wider range of d in Chen's Theorem 1 is not treated here. Lemma A.2 improves
 Chen's (21) by the same factor, but Theorem 1's c is not explicit.
 
 ---
 
-## C. Conditional upper bound below n^{1/4} (target 3)
+## C. Conditional upper bound below n^{1/4}
 
 **Hypothesis H(θ).** For every ε > 0, uniformly for real x ≥ 2 and
 1 ≤ Y < Y' ≤ 2Y ≤ x,

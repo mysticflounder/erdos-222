@@ -1,6 +1,6 @@
 /-
-Copyright (c) 2026 mysticflounder. Released under the MIT license; see the file LICENSE.
-Authors: mysticflounder
+Copyright (c) 2026 Adam McKenna. Released under the MIT license; see the file LICENSE.
+Authors: Adam McKenna; written by an AI agent (Claude Opus 5.5, Anthropic)
 -/
 import Erdos222Sharp.Harmonic
 import Erdos222

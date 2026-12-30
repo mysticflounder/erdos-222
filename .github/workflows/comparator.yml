@@ -12,14 +12,6 @@ name: comparator
 on:
   push:
     branches: [main]
-    paths:
-      - 'comparator/**'
-      - 'Erdos222Sharp/**'
-      - 'Erdos222Sharp.lean'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'lean-toolchain'
-      - '.github/workflows/comparator.yml'
   pull_request:
   workflow_dispatch:
 

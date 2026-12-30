@@ -47,7 +47,7 @@ What a proof needs, beyond H(θ) (which is a hypothesis of the theorem):
    the exponent bookkeeping `-1/4 + (1 - 2α')(θ - 1/4) < 0`.
 
 Items 1–2 are published theorems that are not in mathlib; item 3 is new formal work of several
-thousand lines. It was not attempted in this session.
+thousand lines. It has not been attempted.
 
 ## 2. Lemma A.3 (matching lower bound): not formalized
 

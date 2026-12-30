@@ -1,6 +1,6 @@
 # Erdős problem 222: gaps between sums of two squares
 
-Version 1.0.0, 30 December 2026.
+Version 1.0.0, 30 December 2026. [doi:10.5281/zenodo.25800404](https://doi.org/10.5281/zenodo.25800404)
 
 The argument below was written by an AI agent (Claude Opus 5.5, Anthropic) on 26 December 2026. It builds on W. Chen, "Prescribing gaps between sums of two squares", hexagon:2612.01536v1, and Chen's Lean project. No human peer review is claimed.
 

@@ -1,6 +1,6 @@
 # Erdős problem 222: gaps between sums of two squares
 
-Version 1.0.0, 30 December 2026.
+Version 1.0.0, 30 December 2026. [doi:10.5281/zenodo.25800404](https://doi.org/10.5281/zenodo.25800404)
 
 The largest gap between consecutive sums of two squares in (X/2, X) exceeds F(X)/25427 for all large X (Theorem B, Lean-checked, conditional on Landau's theorem). Under a hypothesis H(θ) on a dual exponential sum, the gaps are ≪ n^{(2θ−1)/(4θ−1)+ε}, an exponent below 1/4 (Theorem C).
 
